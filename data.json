@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:15:17.842Z",
+  "generatedAt": "2026-11-30T12:40:15.629Z",
   "totalContributionsYear": 77,
   "commitContributionsYear": 70,
   "privateContributions": 0,
@@ -10,7 +10,7 @@
   "languages": [
     {
       "name": "JavaScript",
-      "bytes": 9892480
+      "bytes": 9892479
     },
     {
       "name": "CSS",
@@ -77,7 +77,7 @@
       1
     ],
     "total": 478,
-    "last90": 490,
+    "last90": 486,
     "lastDate": "2026-11-29"
   },
   "contributionsByYear": [
