@@ -1,5 +1,5 @@
 window.__STATS__ = {
-  "generatedAt": "2026-12-06T11:11:31.002Z",
+  "generatedAt": "2026-12-07T12:24:15.638Z",
   "totalContributionsYear": 77,
   "commitContributionsYear": 70,
   "privateContributions": 0,
@@ -10,7 +10,7 @@ window.__STATS__ = {
   "languages": [
     {
       "name": "JavaScript",
-      "bytes": 9892479
+      "bytes": 9892478
     },
     {
       "name": "CSS",
@@ -77,7 +77,7 @@ window.__STATS__ = {
       0
     ],
     "total": 408,
-    "last90": 416,
+    "last90": 408,
     "lastDate": "2026-12-04"
   },
   "contributionsByYear": [
