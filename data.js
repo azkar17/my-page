@@ -1,32 +1,48 @@
 window.__STATS__ = {
-  "generatedAt": "2026-12-13T16:52:51.969Z",
-  "totalContributionsYear": 76,
-  "commitContributionsYear": 70,
+  "generatedAt": "2026-12-14T18:13:39.435Z",
+  "totalContributionsYear": 217,
+  "commitContributionsYear": 203,
   "privateContributions": 0,
   "publicRepos": 8,
-  "privateRepos": 19,
-  "totalRepos": 27,
+  "privateRepos": 27,
+  "totalRepos": 35,
   "totalStars": 0,
   "languages": [
     {
       "name": "JavaScript",
-      "bytes": 9892476
+      "bytes": 10085462
     },
     {
       "name": "CSS",
-      "bytes": 5421759
-    },
-    {
-      "name": "Blade",
-      "bytes": 2781590
+      "bytes": 5444506
     },
     {
       "name": "PHP",
-      "bytes": 2596440
+      "bytes": 4403751
+    },
+    {
+      "name": "Blade",
+      "bytes": 3240652
+    },
+    {
+      "name": "Dart",
+      "bytes": 3092273
+    },
+    {
+      "name": "Kotlin",
+      "bytes": 774192
     },
     {
       "name": "SCSS",
       "bytes": 648901
+    },
+    {
+      "name": "Go",
+      "bytes": 572141
+    },
+    {
+      "name": "Vue",
+      "bytes": 251188
     },
     {
       "name": "Less",
@@ -34,51 +50,59 @@ window.__STATS__ = {
     },
     {
       "name": "HTML",
-      "bytes": 170331
+      "bytes": 191667
     },
     {
-      "name": "Go",
-      "bytes": 90530
+      "name": "Python",
+      "bytes": 132135
     },
     {
       "name": "TypeScript",
       "bytes": 68664
     },
     {
-      "name": "Python",
-      "bytes": 29758
-    },
-    {
-      "name": "Vue",
-      "bytes": 26641
-    },
-    {
       "name": "Shell",
-      "bytes": 5704
+      "bytes": 33146
+    },
+    {
+      "name": "PowerShell",
+      "bytes": 2370
     },
     {
       "name": "Makefile",
       "bytes": 1327
+    },
+    {
+      "name": "Swift",
+      "bytes": 900
+    },
+    {
+      "name": "Batchfile",
+      "bytes": 479
+    },
+    {
+      "name": "Objective-C",
+      "bytes": 38
     }
   ],
   "activity": {
     "weeks": [
       65,
-      59,
-      36,
-      25,
+      111,
+      38,
+      47,
       6,
-      17,
       19,
-      14,
+      19,
+      25,
       46,
       3,
       0,
-      0
+      15
     ],
-    "total": 290,
-    "last90": 290,
-    "lastDate": "2026-12-04"
+    "total": 394,
+    "last90": 394,
+    "lastDate": "2026-12-14"
   },
   "contributionsByYear": [
     {
@@ -118,8 +142,8 @@ window.__STATS__ = {
     },
     {
       "year": 2026,
-      "commits": 70,
-      "contributions": 76,
+      "commits": 203,
+      "contributions": 217,
       "private": 0,
       "gitlab": 1159
     }
