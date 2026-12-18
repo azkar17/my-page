@@ -1,60 +1,60 @@
 {
-  "generatedAt": "2026-12-17T09:03:46.026Z",
-  "totalContributionsYear": 217,
+  "generatedAt": "2026-12-18T09:00:29.077Z",
+  "totalContributionsYear": 218,
   "commitContributionsYear": 203,
   "privateContributions": 0,
   "publicRepos": 8,
-  "privateRepos": 27,
-  "totalRepos": 35,
+  "privateRepos": 26,
+  "totalRepos": 34,
   "totalStars": 0,
   "languages": [
     {
       "name": "JavaScript",
-      "bytes": 10085825
+      "bytes": 6760132
     },
     {
       "name": "CSS",
-      "bytes": 5444506
+      "bytes": 4785790
     },
     {
       "name": "PHP",
-      "bytes": 4403751
-    },
-    {
-      "name": "Blade",
-      "bytes": 3240652
+      "bytes": 4235204
     },
     {
       "name": "Dart",
       "bytes": 3092273
     },
     {
-      "name": "Kotlin",
-      "bytes": 774192
+      "name": "Blade",
+      "bytes": 2877106
     },
     {
-      "name": "SCSS",
-      "bytes": 648901
+      "name": "Kotlin",
+      "bytes": 774192
     },
     {
       "name": "Go",
       "bytes": 572141
     },
     {
+      "name": "SCSS",
+      "bytes": 327369
+    },
+    {
       "name": "Vue",
       "bytes": 251188
     },
     {
-      "name": "Less",
-      "bytes": 208130
-    },
-    {
       "name": "HTML",
-      "bytes": 191667
+      "bytes": 188976
     },
     {
       "name": "Python",
       "bytes": 132135
+    },
+    {
+      "name": "Less",
+      "bytes": 104065
     },
     {
       "name": "TypeScript",
@@ -98,11 +98,11 @@
       46,
       3,
       0,
-      47
+      52
     ],
-    "total": 426,
-    "last90": 426,
-    "lastDate": "2026-12-17"
+    "total": 431,
+    "last90": 431,
+    "lastDate": "2026-12-18"
   },
   "contributionsByYear": [
     {
@@ -136,16 +136,16 @@
     {
       "year": 2025,
       "commits": 152,
-      "contributions": 163,
+      "contributions": 162,
       "private": 0,
       "gitlab": 492
     },
     {
       "year": 2026,
       "commits": 203,
-      "contributions": 217,
+      "contributions": 218,
       "private": 0,
-      "gitlab": 1191
+      "gitlab": 1195
     }
   ],
   "sources": [
@@ -157,6 +157,6 @@
     "publicProjects": 3,
     "privateProjects": 48,
     "stars": 0,
-    "contributions12w": 318
+    "contributions12w": 322
   }
 }
