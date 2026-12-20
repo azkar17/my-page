@@ -1,5 +1,5 @@
 window.__STATS__ = {
-  "generatedAt": "2026-12-19T08:48:06.579Z",
+  "generatedAt": "2026-12-20T08:53:38.072Z",
   "totalContributionsYear": 218,
   "commitContributionsYear": 203,
   "privateContributions": 0,
@@ -87,8 +87,7 @@ window.__STATS__ = {
   ],
   "activity": {
     "weeks": [
-      65,
-      111,
+      109,
       38,
       47,
       6,
@@ -98,10 +97,11 @@ window.__STATS__ = {
       46,
       3,
       0,
-      58
+      58,
+      0
     ],
-    "total": 437,
-    "last90": 437,
+    "total": 370,
+    "last90": 374,
     "lastDate": "2026-12-18"
   },
   "contributionsByYear": [
@@ -157,6 +157,6 @@ window.__STATS__ = {
     "publicProjects": 3,
     "privateProjects": 48,
     "stars": 0,
-    "contributions12w": 328
+    "contributions12w": 265
   }
 };
