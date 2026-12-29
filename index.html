@@ -17,8 +17,9 @@
     --surface-2:#1C232C;
     --text:#E6EDF3;
     --muted:#8B949E;
-    --faint:#586069;
+    --faint:#8B949E;           /* informative secondary text, contrast-safe on bg + surface */
     --accent:#FF2D20;          /* Laravel coral */
+    --accent-btn:#D7261A;      /* primary button fill: white text passes 5.02:1 */
     --accent-dim:rgba(255,45,32,.12);
     --git:#3FB950;             /* GitHub green — brand only (logos, status pulse) */
     --gitlab:#FC6D26;          /* GitLab orange — brand only */
@@ -50,11 +51,18 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
   .eyebrow{
-    font-family:var(--mono);font-size:13px;color:var(--muted);
-    letter-spacing:.02em;margin-bottom:18px;
+    font-family:var(--mono);font-size:clamp(10.5px,3.4vw,13px);color:var(--muted);
+    letter-spacing:.02em;margin-bottom:18px;white-space:nowrap;overflow:hidden;
+    min-height:20px;line-height:1.55;
   }
   .eyebrow .prompt{color:var(--git)}
   .eyebrow .flag{color:var(--accent)}
+  .eyebrow .caret{
+    display:none;width:7px;height:14px;margin-left:4px;vertical-align:-2px;
+    background:var(--accent);animation:caret 1.05s steps(1) infinite;
+  }
+  .eyebrow .caret.typing,.eyebrow .caret.done{display:inline-block}
+  .eyebrow .caret.done{animation-iteration-count:3}
 
   /* ============================================================ HERO */
   .hero{
@@ -69,25 +77,20 @@
     font-family:var(--mono);font-size:clamp(14px,2.4vw,17px);
     color:var(--text);margin-top:14px;display:inline-flex;align-items:center;gap:9px;
   }
-  .role .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-  /* typewriter — min-width is set in JS to the longest role (1ch per char in mono) */
-  .role .type{display:inline-flex;align-items:center;white-space:pre}
-  .role .caret{
-    width:2px;height:1.05em;flex:none;margin-left:3px;border-radius:1px;
-    background:var(--accent);animation:caret 1.05s steps(1) infinite;
-  }
-  .role .type.busy .caret{animation:none;opacity:1}   /* solid while keys are "pressed" */
+  .role .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
   @keyframes caret{0%,50%{opacity:1}50.01%,100%{opacity:0}}
   .tagline{color:var(--muted);max-width:54ch;margin-top:16px;font-size:15.5px}
   .tagline strong{color:var(--text);font-weight:600}   /* lead clause carries the pitch */
-  .contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .chip{
-    font-family:var(--mono);font-size:12.5px;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;padding:6px 13px;
-    display:inline-flex;align-items:center;gap:7px;transition:.18s;
+    min-height:44px;font-family:var(--mono);font-size:13px;color:#C6CED8;
+    border:1px solid var(--line);border-radius:999px;padding:0 15px;
+    display:inline-flex;align-items:center;gap:7px;transition:border-color .18s,color .18s,transform .18s;
   }
   .chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
-  .chip svg{width:13px;height:13px;flex:none}
+  .chip .handle{color:var(--muted)}
+  .chip svg{width:14px;height:14px;flex:none}
 
   .id-card{display:flex;flex-direction:column;align-items:center;gap:14px}
   .avatar{
@@ -132,15 +135,15 @@
   .bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
   .bar{background:var(--git);border-radius:3px 3px 1px 1px;min-height:3px;transition:height .6s cubic-bezier(.2,.7,.3,1);opacity:.9}
   .bar.empty{background:var(--line);opacity:.6}
-  .bar-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:8px}
+  .bar-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:8px}
 
   /* commits-by-year */
   .cby-filters{display:flex;flex-wrap:wrap;gap:8px}
-  .cby-chip{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.18s}
+  .cby-chip{min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:border-color .18s,color .18s,transform .18s,background .18s}
   .cby-chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
   .cby-chip.active{background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
-  .cby-list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-  .cby-row{display:grid;grid-template-columns:48px 1fr 76px;align-items:center;gap:12px;cursor:pointer;padding:4px 6px;border-radius:8px;transition:background .15s,opacity .15s}
+  .cby-list{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+  .cby-row{display:grid;grid-template-columns:48px 1fr 76px;align-items:center;gap:12px;min-height:44px;cursor:pointer;padding:6px;border-radius:8px;transition:background .15s,opacity .15s}
   .cby-row:hover{background:var(--surface-2)}
   .cby-row.active{background:var(--accent-dim)}
   /* when a single year is picked the others recede, so the filter visibly filters */
@@ -148,6 +151,8 @@
   .cby-year{font-family:var(--mono);font-size:13px;color:var(--muted)}
   .cby-row.active .cby-year{color:var(--text)}
   .cby-track{display:flex;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+  .cby-bar{display:flex;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;transition:transform .65s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms);will-change:transform}
+  .activity.is-visible .cby-bar{transform:scaleX(1)}
   .cby-fill-gh{height:100%;background:var(--c-gh);transition:width .6s cubic-bezier(.2,.7,.3,1)}
   .cby-fill-gl{height:100%;background:var(--c-gl);transition:width .6s cubic-bezier(.2,.7,.3,1)}
   .cby-val{font-family:var(--mono);font-size:13px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
@@ -178,7 +183,7 @@
   .repo:hover .r-name{color:var(--accent)}
   .repo .r-stars{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
   .repo .r-desc{font-size:13px;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .repo .r-lang{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px;display:inline-flex;align-items:center;gap:6px}
+  .repo .r-lang{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:5px;display:inline-flex;align-items:center;gap:6px}
   .ldot{width:9px;height:9px;border-radius:50%;flex:none}
   .gl-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--muted);font-size:13.5px}
   .gl-empty code{font-family:var(--mono);background:var(--surface-2);padding:2px 7px;border-radius:5px;color:var(--gitlab);font-size:12px}
@@ -191,11 +196,11 @@
   .tag.ghost{color:var(--muted);background:transparent;border-style:dashed}
   .tag.ghost:hover{color:var(--text);border-color:var(--accent)}
   .subhead{
-    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--faint);margin:24px 0 12px;display:flex;align-items:center;gap:9px;
   }
   .subhead .rule{flex:1;height:1px;background:var(--line)}
-  .subhead .meta{text-transform:none;letter-spacing:.02em;font-size:11px}
+  .subhead .meta{text-transform:none;letter-spacing:.02em;font-size:12px}
   /* the closing statement, styled as the last pill in the row */
   .tag.pitch{
     font-family:var(--body);color:var(--text);background:var(--accent-dim);
@@ -245,45 +250,76 @@
   .cta-copy p{color:var(--muted);font-size:14.5px;margin-top:7px;max-width:52ch}
   .cta-actions{display:flex;flex-wrap:wrap;gap:10px}
   .cta-btn{
+    min-height:46px;padding:0 19px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
     font-family:var(--mono);font-size:13px;color:var(--text);
     background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
-    padding:11px 17px;display:inline-flex;align-items:center;gap:9px;transition:.18s;white-space:nowrap;
+    transition:border-color .18s,background .18s,transform .18s;
   }
   .cta-btn svg{width:15px;height:15px;flex:none}
   .cta-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .cta-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .cta-btn.primary:hover{filter:brightness(1.08)}
-
-  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .proj-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;transition:.18s;
+  .cta-btn.primary{background:var(--accent-btn);border-color:#E43A2E;color:#fff;box-shadow:0 8px 24px rgba(215,38,26,.18)}
+  .cta-btn.primary:hover{background:#C9251A;border-color:#E43A2E}
+  @media (hover:none){
+    .proj-card:active{transform:perspective(900px) scale(.99)}
+    .proj-card:hover{border-color:var(--line);box-shadow:none}
+    .proj-card:hover img.proj-shot{transform:none}
+    .proj-card:hover .p-more{background:#212831;border-color:#36404D}
+    .proj-card:hover .p-more svg{transform:none}
   }
-  .proj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;perspective:1200px}
+  .proj-card{
+    --rx:0deg;--ry:0deg;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;cursor:pointer;will-change:transform;
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s ease,box-shadow .18s ease;
+  }
+  .proj-card.extra{display:none}
+  .proj-grid.show-all .proj-card.extra{display:flex}
+  .proj-card:hover{border-color:#3B4654;box-shadow:0 14px 30px rgba(0,0,0,.3)}
   .proj-shot{
     aspect-ratio:16/10;background:var(--surface-2);border-bottom:1px solid var(--line);
     display:block;width:100%;object-fit:cover;object-position:top center;
   }
+  img.proj-shot{transform:scale(1);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  .proj-card:hover img.proj-shot{transform:scale(1.025)}
   .proj-shot.ph{
     display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
-    color:var(--faint);font-family:var(--mono);font-size:12px;text-align:center;padding:12px;
+    color:var(--muted);font-family:var(--mono);font-size:12px;text-align:center;padding:12px;
   }
-  .proj-shot.ph svg{width:26px;height:26px;opacity:.5}
+  .proj-shot.ph svg{width:26px;height:26px;opacity:.65}
   .proj-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
   .proj-body .p-name{font-weight:600;font-size:15px}
   .proj-body .p-desc{color:var(--muted);font-size:13px;line-height:1.5}
-  .proj-body .p-vibe{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .proj-body .p-vibe{font-family:var(--mono);font-size:12px;color:var(--muted)}
   .proj-body .p-link{
-    font-family:var(--mono);font-size:12px;color:var(--muted);
-    display:inline-flex;align-items:center;gap:6px;transition:.18s;margin-top:auto;padding-top:6px;
+    min-height:44px;font-family:var(--mono);font-size:12px;color:var(--muted);
+    display:inline-flex;align-items:center;gap:6px;transition:color .18s;padding:10px 0 8px;
   }
   .proj-body .p-link:hover{color:var(--accent)}
   .proj-body .p-link svg{width:12px;height:12px;flex:none}
-  .proj-card{cursor:pointer}
-  .proj-card .p-more{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px}
+  .proj-card .p-more{
+    margin-top:auto;width:100%;min-height:44px;padding:0 13px 0 15px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border:1px solid #36404D;border-radius:10px;background:#212831;
+    font-family:var(--body);font-size:13.5px;font-weight:600;color:var(--text);
+    transition:background .18s ease,border-color .18s ease;
+  }
   /* without an explicit size a viewBox-only SVG stretches to fill the flex line */
-  .proj-card .p-more svg{width:12px;height:12px;flex:none}
-  .proj-card:hover .p-more{color:var(--accent)}
+  .proj-card .p-more svg{width:16px;height:16px;flex:none;color:var(--accent);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  .proj-card:hover .p-more{background:#2A333F;border-color:#526071;color:var(--text)}
+  .proj-card:hover .p-more svg{transform:translateX(4px)}
+  .more-row{display:none;justify-content:center;margin-top:20px}
+  .more-row.show{display:flex}
+  .more-btn{
+    min-height:44px;padding:0 19px;border-radius:999px;border:1px dashed #3A4553;
+    background:transparent;color:#C9D1D9;display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;
+    transition:border-color .18s ease,color .18s ease,background .18s ease;
+  }
+  .more-btn:hover{border-color:var(--accent);color:var(--text);background:rgba(255,45,32,.05)}
+  .more-btn .plus{color:var(--accent);font-family:var(--mono);font-size:16px;line-height:1}
 
   /* ============================================================ PROJECT MODAL */
   .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;
@@ -292,7 +328,7 @@
   .modal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     max-width:820px;width:100%;overflow:hidden;position:relative;animation:mpop .22s ease}
   @keyframes mpop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
-  .modal-close{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:9px;
+  .modal-close{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:10px;
     background:rgba(14,17,22,.7);border:1px solid var(--line);color:var(--text);cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;transition:.18s}
   .modal-close:hover{border-color:var(--accent);color:var(--accent)}
@@ -314,7 +350,7 @@
   .m-body .m-link:hover{color:var(--accent)}
   .m-body .m-link svg{width:14px;height:14px}
   .m-body .m-vibe{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px}
-  .m-stack-label{font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;
+  .m-stack-label{font-family:var(--mono);font-size:12px;color:var(--faint);text-transform:uppercase;
     letter-spacing:.1em;margin:22px 0 10px}
   .m-stack{display:flex;flex-wrap:wrap;gap:7px}
   .m-stack .tag{font-family:var(--mono);font-size:12px;color:var(--text);background:var(--surface-2);
@@ -333,7 +369,7 @@
   .lb-stage.zoomed img{cursor:grab}
   .lb-stage.dragging img{cursor:grabbing}
   .lb-bar{position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;gap:8px}
-  .lb-btn{width:34px;height:34px;border-radius:9px;background:rgba(14,17,22,.78);border:1px solid var(--line);
+  .lb-btn{width:44px;height:44px;border-radius:10px;background:rgba(14,17,22,.78);border:1px solid var(--line);
     color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.18s}
   .lb-btn:hover{border-color:var(--accent);color:var(--accent)}
   .lb-btn svg{width:16px;height:16px}
@@ -347,7 +383,7 @@
   .lb-nav.prev{left:14px} .lb-nav.next{right:14px}
   @media (max-width:560px){ .lb-nav{width:38px;height:52px} .lb-nav.prev{left:6px} .lb-nav.next{right:6px} }
   .lb-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;pointer-events:none;
-    font-family:var(--mono);font-size:11px;color:var(--faint)}
+    font-family:var(--mono);font-size:12px;color:var(--faint)}
   .lb-hint b{color:var(--muted);font-weight:400}
   @media (max-width:560px){ .lb-hint{display:none} }
   @media print{.lightbox{display:none!important}}
@@ -364,8 +400,13 @@
   .banner.show{display:block}
 
   /* fade in */
-  .fade{opacity:0;transform:translateY(8px);animation:fade .5s ease forwards}
+  .fade{opacity:0;transform:translateY(10px);animation:fade .35s ease-out forwards}
   @keyframes fade{to{opacity:1;transform:none}}
+
+  /* scroll reveal — sections below the fold rise once when they enter the viewport */
+  .reveal{opacity:1;transform:none}
+  html.motion-ready .reveal{opacity:0;transform:translateY(10px);transition:opacity .35s ease-out,transform .35s ease-out}
+  html.motion-ready .reveal.is-visible{opacity:1;transform:none}
 
   @media (max-width:760px){
     .hero{grid-template-columns:1fr}
@@ -374,9 +415,19 @@
     .stat-band{grid-template-columns:repeat(2,1fr)}
     .cta{flex-direction:column;align-items:flex-start}
   }
+  @media (max-width:480px){
+    .chip .handle{display:none}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
+    html.motion-ready .reveal{opacity:1!important;transform:none!important}
+    .proj-card,.proj-card:hover,.proj-card:active{transform:none!important;box-shadow:none!important}
+    img.proj-shot,.proj-card:hover img.proj-shot{transform:none!important}
+    .proj-card .p-more svg,.proj-card:hover .p-more svg{transform:none!important}
+    .cby-bar{transform:none!important}
+    .cta-btn:hover,.chip:hover,.cby-chip:hover,.svc:hover,.more-btn:hover{transform:none!important}
+    .eyebrow .caret{display:none!important}
   }
 
   /* ============================================================ PRINT
@@ -386,9 +437,12 @@
     body{padding:0;font-size:11.5px}
 
     /* --- screen-only affordances: none of these mean anything on paper --- */
-    .pulse::after,.banner,.role .caret,.eyebrow,
+    .pulse::after,.banner,.eyebrow,.eyebrow .caret,.more-row,
     .cby-filters,.proj-card .p-more,.proj-shot.ph{display:none!important}
     .cby-list.filtered .cby-row:not(.active){opacity:1}   /* paper shows every year */
+    .proj-card.extra{display:flex!important}
+    .proj-card{transform:none!important}
+    .reveal{opacity:1!important;transform:none!important}
 
     /* --- A4 content width is ~688px, so the 760px mobile breakpoint fires while
            printing and wrecks the layout. Re-assert the desktop grids here. --- */
@@ -444,7 +498,7 @@
 
   <div id="banner" class="banner"></div>
 
-  <p class="eyebrow"><span class="prompt">➜</span> ~/cv <span class="flag">git log</span> --author=<span id="prompt-name">"…"</span> --oneline</p>
+  <p class="eyebrow" id="eyebrow"><span class="prompt">➜</span> ~/cv <span id="prompt-cmd"><span class="flag">git log</span> --author=<span id="prompt-name">"Azkar Abidi"</span> --oneline</span><span class="caret" id="eyebrow-caret" aria-hidden="true"></span></p>
 
   <!-- ===================== HERO ===================== -->
   <header class="hero fade">
@@ -452,9 +506,10 @@
       <h1 class="name" id="name">Loading…</h1>
       <div class="role">
         <span class="dot"></span>
-        <span class="type" id="role-type"><span id="role">Laravel Developer</span><span class="caret" id="role-caret" aria-hidden="true"></span></span>
+        <span id="role">Laravel Developer</span>
       </div>
       <p class="tagline" id="tagline"></p>
+      <div class="hero-cta" id="hero-cta"></div>
       <div class="contacts" id="contacts"></div>
     </div>
     <div class="id-card">
@@ -473,6 +528,11 @@
   <section class="section" id="proj-section">
     <div class="head"><h2>Selected work</h2><span class="rule"></span><span class="meta" id="proj-meta"></span></div>
     <div class="proj-grid" id="projects"></div>
+    <div class="more-row" id="proj-more-row">
+      <button class="more-btn" id="proj-more-btn" type="button" aria-expanded="false" aria-controls="projects">
+        <span class="plus" id="proj-more-icon" aria-hidden="true">+</span><span id="proj-more-label">Show more projects</span>
+      </button>
+    </div>
   </section>
 
   <!-- ===================== SKILLS ===================== -->
@@ -501,7 +561,7 @@
 
   <div id="cby-section" style="display:none">
     <div class="subhead"><span>Commits by year</span><span class="rule"></span><span class="meta" id="cby-meta">incl. private</span></div>
-    <div class="activity">
+    <div class="activity" id="cby-chart">
       <div class="cby-filters" id="cby-filters"></div>
       <div class="langlegend" id="cby-legend" style="margin-top:12px"></div>
       <div class="activity-top" style="margin-top:18px;margin-bottom:2px">
@@ -621,9 +681,7 @@ const CONFIG = {
   // Optional overrides. Leave "" to auto-use your GitHub profile values.
   name     : "Azkar Abidi",                     // e.g. "Ahmad bin Ismail"
   avatar   : "images/avatar.png",    // "" = your GitHub profile photo
-  role     : "Laravel Developer",    // primary title — used for <title> and the printed PDF
-  // Typed one after another in the hero. Add/remove/reorder freely; one entry = no animation.
-  roles    : ["Laravel Developer","Software Developer","Software Engineer","Fullstack Developer"],
+  role     : "Laravel Developer",    // primary title — shown in the hero, <title> and the printed PDF
   // Sits right under the role. **double asterisks** render bold; everything else is escaped.
   tagline  : "**I help solve the problems that hurt and drain your time** — by building the system, "
            + "automating the manual work, or fixing what's already broken.",
@@ -635,7 +693,7 @@ const CONFIG = {
   // no leading 0 — Malaysia 011-3661 1484 becomes 60 11 3661 1484. Opens the app on phones
   // and WhatsApp Web on desktop. Leave "" to hide the chip.
   whatsapp      : "601136611484",
-  whatsappLabel : "@azkar17",        // what visitors read; "" = show the raw number
+  whatsappLabel : "@azkar17",        // handle shown in the WhatsApp button tooltip
   // Pre-filled WhatsApp message. Ends with a colon + space so the visitor just keeps
   // typing. "" = open an empty chat instead.
   whatsappText  : "Hi Azkar, I found your portfolio. Here's what I'm trying to solve: ",
@@ -737,7 +795,7 @@ const CONFIG = {
       long:"A dental lab case portal connecting clinics to a Shenzhen-based lab. Dentists create cases, pick treatments from a managed catalogue (crowns, bridges, veneers, dentures, implants) with per-tooth detail on an FDI diagram, and upload scans and photos through a resumable chunked uploader. A live 3D viewer built with three.js renders the case as the dentist configures it — anatomical teeth and gum in true shades and materials, bridge abutments and pontics colour-coded, cast clasps and denture bases drawn from the drawing. The lab picks cases up, tracks status through the workflow, and returns finished work — with files, comments and status history in one place per case. Includes invoicing with SST and discounts, email and in-app notifications with per-event preferences, multi-clinic support per dentist, and a GitLab CI/CD pipeline with automated browser-verified deploys.",
       stack:["Laravel","MySQL","Blade","Alpine.js","Tailwind","Vite","three.js","DigitalOcean Spaces","GitLab CI/CD","Playwright"],
       gallery:["briskoss-3d-editor","briskoss-3d-expanded","briskoss-dashboard","briskoss-cases","briskoss-case-show","briskoss-treatments","briskoss-tooth-detail","briskoss-cases-new","briskoss-invoices"] },
-    { name:"Tim Katang Point",  img:"tim-katang",
+    { name:"Tim Katang Point",  img:"",
       desc:"Loyalty / points web application.",
       long:"Loyalty and points web application for tracking member rewards.",
       stack:["Laravel","MySQL"],
@@ -775,6 +833,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => n >= 1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(n);
 const esc = s => (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const banner = msg => { const b=$('banner'); b.textContent=msg; b.classList.add('show'); };
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const LANG_COLORS = {
   PHP:'#777BB4', JavaScript:'#F1E05A', TypeScript:'#3178C6', HTML:'#E34C26',
@@ -807,7 +866,6 @@ async function loadGitHub(){
   /* identity (config overrides profile) */
   const name = CONFIG.name || profile.name || u;
   $('name').textContent = name;
-  $('prompt-name').textContent = '"'+name+'"';
   $('foot-name').innerHTML = '© <span id="year"></span> '+esc(name);
   $('year').textContent = new Date().getFullYear();
   document.title = name + ' — ' + CONFIG.role;
@@ -901,16 +959,7 @@ function timeAgo(d){
   return d.toLocaleDateString();
 }
 
-/* ---------- commits by year (from data.json) — filterable counter ---------- */
-function animateCount(el, to){
-  if(!el) return;
-  const dur = 600, start = performance.now();
-  (function tick(t){
-    const p = Math.min(1, (t-start)/dur), e = 1-Math.pow(1-p, 3);
-    el.textContent = Math.round(to*e).toLocaleString('en-US');
-    if(p < 1) requestAnimationFrame(tick); else el.textContent = to.toLocaleString('en-US');
-  })(performance.now());
-}
+/* ---------- commits by year (from data.json) — filterable rows ---------- */
 /* commits by year — horizontal rows, filterable by year.
    Picking a year now dims the other rows as well as changing the headline number,
    so the filter visibly acts on the chart and not just on the figure above it. */
@@ -934,14 +983,14 @@ function renderCommitsByYear(list){   // list: [{year, github, gitlab, total}]
     (hasGitlab ? `<span class="item"><span class="swatch" style="background:var(--c-gl)"></span>GitLab</span>` : '');
 
   $('cby-filters').innerHTML =
-    `<button class="cby-chip active" data-scope="all">All</button>` +
-    years.map(y=>`<button class="cby-chip" data-scope="${y.year}">${y.year}</button>`).join('');
+    `<button class="cby-chip active" type="button" aria-pressed="true" data-scope="all">All</button>` +
+    years.map(y=>`<button class="cby-chip" type="button" aria-pressed="false" data-scope="${y.year}">${y.year}</button>`).join('');
 
-  $('cby-list').innerHTML = years.map(y=>{
+  $('cby-list').innerHTML = years.map((y,i)=>{
     const ghW = (y.github/maxTotal*100)||0, glW = (y.gitlab/maxTotal*100)||0;
     return `<div class="cby-row" data-scope="${y.year}" title="${y.year}: ${numf(y.github)} GitHub · ${numf(y.gitlab)} GitLab">
       <span class="cby-year">${y.year}</span>
-      <span class="cby-track"><span class="cby-fill-gh" style="width:${ghW}%"></span><span class="cby-fill-gl" style="width:${glW}%"></span></span>
+      <span class="cby-track"><span class="cby-bar" style="--d:${i*40}ms"><span class="cby-fill-gh" style="width:${ghW}%"></span><span class="cby-fill-gl" style="width:${glW}%"></span></span></span>
       <span class="cby-val">${numf(y.total)}</span>
     </div>`;
   }).join('');
@@ -952,15 +1001,34 @@ function renderCommitsByYear(list){   // list: [{year, github, gitlab, total}]
     if(all){ total=allTotal; gh=allGh; gl=allGl; label='all time'; }
     else { const y = years.find(x=>String(x.year)===String(scope)) || {github:0,gitlab:0,total:0};
            total=y.total; gh=y.github; gl=y.gitlab; label=String(scope); }
-    animateCount($('cby-count'), total);
+    $('cby-count').textContent = total.toLocaleString('en-US');
     $('cby-sub').textContent = 'commits · ' + label + (hasGitlab ? ` · ${numf(gh)} GitHub + ${numf(gl)} GitLab` : '');
     $('cby-list').classList.toggle('filtered', !all);
-    document.querySelectorAll('.cby-chip').forEach(c=>c.classList.toggle('active', String(c.dataset.scope)===String(scope)));
+    document.querySelectorAll('.cby-chip').forEach(c=>{
+      const on = String(c.dataset.scope)===String(scope);
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
     document.querySelectorAll('.cby-row').forEach(r=>r.classList.toggle('active', String(r.dataset.scope)===String(scope)));
   }
   $('cby-filters').onclick = e=>{ const b=e.target.closest('.cby-chip'); if(b) select(b.dataset.scope); };
   $('cby-list').onclick    = e=>{ const r=e.target.closest('.cby-row');  if(r) select(r.dataset.scope); };
   select('all');
+
+  const chart = $('cby-chart');
+  if(chart){
+    chart.classList.remove('is-visible');
+    if('IntersectionObserver' in window && !reducedMotion()){
+      const io = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting) return;
+          chart.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, {threshold:0.3});
+      io.observe(chart);
+    } else chart.classList.add('is-visible');
+  }
 }
 
 function paintLanguages(entries){   // entries: [name, weight][] (weight = repo count or bytes)
@@ -977,20 +1045,30 @@ function renderLanguages(allRepos){  // live/public fallback: tally by primary l
   paintLanguages(Object.entries(tally).sort((a,b)=>b[1]-a[1]));
 }
 
-/* contact chips — drawn from CONFIG immediately, then redrawn once the GitHub profile
-   lands so location/website can fall back to it. Never blocked by a rate-limited API. */
+/* primary contact buttons — shared by the hero and the closing CTA */
+function contactButtonHtml(){
+  const btns = [];
+  if(CONFIG.whatsapp)
+    btns.push(`<a class="cta-btn primary" href="${waHref()}" target="_blank" rel="noopener"${CONFIG.whatsappLabel?` title="Chat on WhatsApp · ${esc(CONFIG.whatsappLabel)}"`:''}>${svgWa}WhatsApp me</a>`);
+  if(CONFIG.email)
+    btns.push(`<a class="cta-btn" href="mailto:${esc(CONFIG.email)}">${svgMail}Email</a>`);
+  return btns;
+}
+function renderHeroCTA(){ $('hero-cta').innerHTML = contactButtonHtml().join(''); }
+
+/* contact chips — location and developer profiles; email/WhatsApp live in the hero buttons.
+   Drawn from CONFIG immediately, then redrawn once the GitHub profile lands. */
 function renderContacts(profile){
   profile = profile || {};
   const u    = CONFIG.githubUsername;
   const loc  = CONFIG.location || profile.location;
   const site = CONFIG.website || (profile.blog ? (profile.blog.startsWith('http')?profile.blog:'https://'+profile.blog) : '');
+  const displayName = CONFIG.name || u || 'Azkar';
   const chips = [];
   if(loc)                   chips.push(chip(svgPin, esc(loc)));
-  if(CONFIG.email)          chips.push(chipLink('mailto:'+CONFIG.email, svgMail, esc(CONFIG.email)));
-  if(CONFIG.whatsapp)       chips.push(chipLink(waHref(), svgWa, esc(CONFIG.whatsappLabel || CONFIG.whatsapp)));
-  if(u)                     chips.push(chipLink('https://github.com/'+u, svgGit, '@'+u));
-  if(CONFIG.gitlabUsername) chips.push(chipLink('https://gitlab.com/'+CONFIG.gitlabUsername, svgGl, '@'+CONFIG.gitlabUsername));
-  if(site)                  chips.push(chipLink(site, svgLink, site.replace(/^https?:\/\//,'')));
+  if(u)                     chips.push(chipLink('https://github.com/'+u, svgGit, 'GitHub <span class="handle">· @'+esc(u)+'</span>', displayName+' on GitHub'));
+  if(CONFIG.gitlabUsername) chips.push(chipLink('https://gitlab.com/'+CONFIG.gitlabUsername, svgGl, 'GitLab <span class="handle">· @'+esc(CONFIG.gitlabUsername)+'</span>', displayName+' on GitLab'));
+  if(site)                  chips.push(chipLink(site, svgLink, esc(site.replace(/^https?:\/\//,'')), 'Website'));
   $('contacts').innerHTML = chips.join('');
 }
 
@@ -1026,12 +1104,7 @@ function renderCTA(){
   if(!c || !c.title) return;
   $('cta-title').textContent = c.title;
   $('cta-desc').textContent  = c.desc || '';
-  const btns = [];
-  if(CONFIG.whatsapp)
-    btns.push(`<a class="cta-btn primary" href="${waHref()}" target="_blank" rel="noopener">${svgWa}WhatsApp me</a>`);
-  if(CONFIG.email)
-    btns.push(`<a class="cta-btn" href="mailto:${esc(CONFIG.email)}">${svgMail}Email</a>`);
-  $('cta-actions').innerHTML = btns.join('');
+  $('cta-actions').innerHTML = contactButtonHtml().join('');
   $('cta-section').style.display = '';
 }
 
@@ -1050,7 +1123,9 @@ function renderAIStack(){
 
 /* manual sections */
 function renderManual(){
+  $('role').textContent = CONFIG.role || '';
   renderTagline(CONFIG.tagline);
+  renderHeroCTA();
   renderContacts();
   renderServices();
   renderCTA();
@@ -1071,8 +1146,9 @@ function renderManual(){
       <div class="edu-row"><div><div class="e-deg">${esc(e.degree)}</div><div class="e-sch">${esc(e.school)}</div></div>
       <div class="e-when">${esc(e.when)}</div></div>`).join('');
   } else $('edu-section').style.display='none';
+  const FEATURED = 3;   // first three stay visible; the rest sit behind one button
   if(CONFIG.projects && CONFIG.projects.length){
-    const ph = `<div class="proj-shot ph">${svgImg}<span>screenshot coming soon</span></div>`;
+    const ph = `<div class="proj-shot ph">${svgImg}<span>Screens shared on request</span></div>`;
     $('projects').innerHTML = CONFIG.projects.map((p,i)=>{
       const host = p.url ? p.url.replace(/^https?:\/\//,'').replace(/\/$/,'') : '';
       const link = p.url
@@ -1084,28 +1160,68 @@ function renderManual(){
       const shot = p.img
         ? `<img class="proj-shot" src="images/${esc(p.img)}.png" alt="${esc(p.name)} screenshot" loading="lazy">`
         : ph;
-      const more = `<span class="p-more">${svgArrow}View details</span>`;
-      return `<div class="proj-card" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.name)} details">${shot}`
+      const more = `<span class="p-more"><span>View details</span>${svgArrow}</span>`;
+      const extra = i >= FEATURED ? ' extra' : '';
+      return `<div class="proj-card${extra}" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.name)} details">${shot}`
         + `<div class="proj-body"><div class="p-name">${esc(p.name)}</div>${desc}${vibe}${link}${more}</div></div>`;
     }).join('');
-    // Swap any screenshot that fails to load for the "coming soon" placeholder — avoids inline-quote issues.
+    // Swap any screenshot that fails to load for the placeholder — avoids inline-quote issues.
     $('projects').querySelectorAll('img.proj-shot').forEach(img=>{
       img.addEventListener('error', ()=>{ img.outerHTML = ph; });
     });
-    // Card click / keyboard opens the detail modal.
+    // Card click / keyboard opens the detail modal; the card gets focus back on close.
     $('projects').querySelectorAll('.proj-card').forEach(card=>{
-      const open = ()=> openProjectModal(CONFIG.projects[+card.dataset.i]);
+      const open = ()=> openProjectModal(CONFIG.projects[+card.dataset.i], card);
       card.addEventListener('click', open);
       card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
     });
+
+    const extraCount = Math.max(0, CONFIG.projects.length - FEATURED);
+    const moreRow = $('proj-more-row');
+    if(extraCount && moreRow){
+      const moreBtn = $('proj-more-btn');
+      const setExpanded = open => {
+        $('projects').classList.toggle('show-all', open);
+        moreBtn.setAttribute('aria-expanded', String(open));
+        $('proj-more-label').textContent = open ? 'Show fewer projects' : `Show ${extraCount} more projects`;
+        $('proj-more-icon').textContent = open ? '-' : '+';
+      };
+      moreBtn.onclick = () => {
+        const open = !$('projects').classList.contains('show-all');
+        setExpanded(open);
+        if(!open) $('proj-section').scrollIntoView({block:'start'});
+      };
+      setExpanded(false);
+      moreRow.classList.add('show');
+    } else if(moreRow) moreRow.classList.remove('show');
+
+    // Subtle 3D tilt on the featured cards, fine pointers only.
+    if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+      $('projects').querySelectorAll('.proj-card:not(.extra)').forEach(card=>{
+        card.addEventListener('pointermove', e=>{
+          if(e.pointerType==='touch' || reducedMotion()) return;
+          const r = card.getBoundingClientRect();
+          const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          card.style.setProperty('--rx', ((0.5 - py) * 5).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((px - 0.5) * 5).toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', ()=>{
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--ry');
+        });
+      });
+    }
     $('proj-meta').textContent = CONFIG.projects.length + ' shipped';
   } else $('proj-section').style.display='none';
-  $('updated').textContent = new Date().toLocaleDateString();
+  $('updated').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 }
 
 /* ---------- project detail modal ---------- */
-function openProjectModal(p){
+let modalTrigger = null;
+function openProjectModal(p, trigger){
   if(!p) return;
+  modalTrigger = trigger || document.activeElement;
   const modal = $('proj-modal');
 
   // Gallery: use `gallery` slugs if given, else fall back to the cover `img`.
@@ -1116,7 +1232,7 @@ function openProjectModal(p){
   function showShot(slug){
     const img = new Image();
     img.onload  = ()=>{ gEl.innerHTML = `<img src="images/${slug}.png" alt="${esc(p.name)} screenshot">`; };
-    img.onerror = ()=>{ gEl.innerHTML = `<div class="ph">${svgImg}<span>screenshot coming soon</span></div>`; };
+    img.onerror = ()=>{ gEl.innerHTML = `<div class="ph">${svgImg}<span>Screens shared on request</span></div>`; };
     img.src = `images/${slug}.png`;
   }
 
@@ -1136,7 +1252,7 @@ function openProjectModal(p){
       });
     } else tEl.style.display = 'none';
   } else {
-    gEl.innerHTML = `<div class="ph">${svgImg}<span>screenshot coming soon</span></div>`;
+    gEl.innerHTML = `<div class="ph">${svgImg}<span>Screens shared on request</span></div>`;
     tEl.style.display = 'none';
   }
 
@@ -1169,8 +1285,12 @@ function openProjectModal(p){
 }
 
 function closeProjectModal(){
-  $('proj-modal').classList.remove('open');
+  const modal = $('proj-modal');
+  if(!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
   document.body.classList.remove('modal-open');
+  if(modalTrigger && document.contains(modalTrigger)) modalTrigger.focus();
+  modalTrigger = null;
 }
 
 /* ---------- lightbox: full-size screenshot with zoom + pan ----------
@@ -1316,62 +1436,71 @@ function lbZoomTo(next, cx, cy){
   $('m-close').addEventListener('click', closeProjectModal);
   modal.addEventListener('click', e=>{ if(e.target === modal) closeProjectModal(); }); // backdrop
   addEventListener('keydown', e=>{
-    if(e.key!=='Escape' || !modal.classList.contains('open')) return;
-    if($('lightbox').classList.contains('open')) return;   // lightbox handles its own Escape
-    closeProjectModal();
+    if(!modal.classList.contains('open')) return;
+    if(e.key==='Escape'){
+      if($('lightbox').classList.contains('open')) return;   // lightbox handles its own Escape
+      closeProjectModal();
+      return;
+    }
+    if(e.key==='Tab'){
+      const focusables = Array.from(modal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        .filter(el=>el.offsetParent !== null);
+      if(!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
 })();
 
-/* ---------- role typewriter ----------
-   Vanilla, ~40 lines. No GSAP/Three.js: the roles stay as real text, so they still
-   copy-paste, get read by screen readers, and print correctly in the PDF. */
-function typeRoles(){
-  const el    = $('role');
-  const wrap  = $('role-type');
-  const caret = $('role-caret');
-  const roles = (CONFIG.roles && CONFIG.roles.length) ? CONFIG.roles : [CONFIG.role];
-
-  /* reserve the widest role so the accent dot and the caret never shift (mono ⇒ 1ch/char) */
-  wrap.style.minWidth = (Math.max(...roles.map(r=>r.length)) + 1) + 'ch';
-
-  if(roles.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches){
-    el.textContent = roles[0];
-    caret.style.display = 'none';
+/* ---------- eyebrow command: typed once, role stays static ----------
+   The command stays real text for copy/paste, SEO and print. On phones the shorter
+   version fits one line; motion is skipped when the visitor prefers reduced motion. */
+const EYEBROW = { timer:null, doneTimer:null };
+function eyebrowCommand(){
+  const name = CONFIG.name || CONFIG.githubUsername || 'Azkar';
+  const short = matchMedia('(max-width: 480px)').matches;
+  return `git log --author="${name}"${short ? '' : ' --oneline'}`;
+}
+function paintEyebrowDone(full, cmd){
+  cmd.innerHTML = full.startsWith('git log')
+    ? `<span class="flag">git log</span>${esc(full.slice(7))}`
+    : esc(full);
+}
+function typeEyebrow(animate){
+  const cmd = $('prompt-cmd'), caret = $('eyebrow-caret');
+  if(!cmd || !caret) return;
+  clearInterval(EYEBROW.timer);
+  clearTimeout(EYEBROW.doneTimer);
+  const full = eyebrowCommand();
+  if(animate === false || reducedMotion()){
+    paintEyebrowDone(full, cmd);
+    caret.classList.remove('typing','done');
     return;
   }
-
-  const TYPE = 62, ERASE = 30, HOLD = 1800, GAP = 420;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let frozen = false;
-
-  /* freeze on the primary role while printing, and idle while the tab is hidden */
-  addEventListener('beforeprint', ()=>{ frozen = true;  el.textContent = CONFIG.role; });
-  addEventListener('afterprint',  ()=>{ frozen = false; });
-  const gate = async ()=>{ while(frozen || document.hidden) await sleep(250); };
-
-  (async ()=>{
-    el.textContent = '';
-    for(let i = 0; ; i++){
-      const word = roles[i % roles.length];
-      wrap.classList.add('busy');
-      for(let n = 1; n <= word.length; n++){
-        await gate();
-        el.textContent = word.slice(0, n);
-        await sleep(TYPE + Math.random()*40);      // uneven keystrokes read as human
-      }
-      wrap.classList.remove('busy');               // caret blinks while the role sits
-      await gate(); await sleep(HOLD);
-      wrap.classList.add('busy');
-      for(let n = word.length - 1; n >= 0; n--){
-        await gate();
-        el.textContent = word.slice(0, n);
-        await sleep(ERASE);
-      }
-      wrap.classList.remove('busy');
-      await gate(); await sleep(GAP);
+  cmd.textContent = '';
+  caret.classList.remove('done');
+  caret.classList.add('typing');
+  let i = 0;
+  EYEBROW.timer = setInterval(()=>{
+    i += 1;
+    cmd.textContent = full.slice(0, i);
+    if(i >= full.length){
+      clearInterval(EYEBROW.timer);
+      paintEyebrowDone(full, cmd);
+      caret.classList.remove('typing');
+      caret.classList.add('done');
+      EYEBROW.doneTimer = setTimeout(()=>caret.classList.remove('done'), 3300);
     }
-  })();
+  }, 20);
 }
+addEventListener('beforeprint', ()=>{
+  clearInterval(EYEBROW.timer);
+  clearTimeout(EYEBROW.doneTimer);
+  const cmd = $('prompt-cmd'), caret = $('eyebrow-caret');
+  if(cmd) paintEyebrowDone(eyebrowCommand(), cmd);
+  if(caret) caret.classList.remove('typing','done');
+});
 
 /* svg snippets for chips */
 const svgPin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
@@ -1385,16 +1514,36 @@ const svgWa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c
 const chip = (svg,txt) => `<span class="chip">${svg}${txt}</span>`;
 /* Only http(s) links open in a new tab. mailto:/tel: must navigate in place — a
    target="_blank" on them opens a blank tab and often looks like nothing happened. */
-const chipLink = (href,svg,txt) =>
-  `<a class="chip" href="${href}"${/^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : ''}>${svg}${txt}</a>`;
+const chipLink = (href,svg,txt,label) =>
+  `<a class="chip" href="${href}"${/^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : ''}${label ? ` aria-label="${esc(label)}"` : ''}>${svg}${txt}</a>`;
 /* wa.me = WhatsApp's own click-to-chat: app on mobile, WhatsApp Web on desktop. Digits only. */
 const waHref = () => 'https://wa.me/' + String(CONFIG.whatsapp).replace(/\D/g,'') +
   (CONFIG.whatsappText ? '?text=' + encodeURIComponent(CONFIG.whatsappText) : '');
 
+/* ---------- scroll reveal — sections rise once on entry ---------- */
+function initReveal(){
+  const sections = Array.from(document.querySelectorAll('.wrap > .section')).filter(el=>!el.classList.contains('fade'));
+  document.documentElement.classList.add('motion-ready');
+  sections.forEach(el=>el.classList.add('reveal'));
+  if(!('IntersectionObserver' in window) || reducedMotion()){
+    sections.forEach(el=>el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries, obs)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      obs.unobserve(entry.target);
+    });
+  }, {threshold:0.08});
+  sections.forEach(el=>io.observe(el));
+}
+
 /* ---------- boot ---------- */
 (async function init(){
   renderManual();
-  typeRoles();          // runs regardless of whether the APIs answer
+  initReveal();
+  typeEyebrow();        // runs regardless of whether the APIs answer
   if(CONFIG.avatar){    // local logo shows immediately, even if the APIs fail
     const av = $('avatar');
     av.src = CONFIG.avatar; av.classList.remove('skeleton');
