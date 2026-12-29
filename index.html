@@ -272,6 +272,7 @@
   .proj-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
   .proj-body .p-name{font-weight:600;font-size:15px}
   .proj-body .p-desc{color:var(--muted);font-size:13px;line-height:1.5}
+  .proj-body .p-vibe{font-family:var(--mono);font-size:11px;color:var(--faint)}
   .proj-body .p-link{
     font-family:var(--mono);font-size:12px;color:var(--muted);
     display:inline-flex;align-items:center;gap:6px;transition:.18s;margin-top:auto;padding-top:6px;
@@ -312,6 +313,7 @@
     gap:7px;margin-top:16px;transition:.18s}
   .m-body .m-link:hover{color:var(--accent)}
   .m-body .m-link svg{width:14px;height:14px}
+  .m-body .m-vibe{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px}
   .m-stack-label{font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;
     letter-spacing:.1em;margin:22px 0 10px}
   .m-stack{display:flex;flex-wrap:wrap;gap:7px}
@@ -568,6 +570,7 @@
       <h3 id="m-title"></h3>
       <p class="m-long" id="m-long"></p>
       <a class="m-link" id="m-link" target="_blank" rel="noopener" style="display:none"></a>
+      <div class="m-vibe" id="m-vibe" style="display:none"></div>
       <div id="m-stack-wrap" style="display:none">
         <div class="m-stack-label">Built with</div>
         <div class="m-stack" id="m-stack"></div>
@@ -751,11 +754,13 @@ const CONFIG = {
       stack:["Laravel","MySQL","Vue 3","shadcn/ui","Tailwind","Alpine.js","Sanctum","Trello Webhooks","Vite"],
       gallery:["trello-strutt-cards","trello-strutt-dashboard"] },
     { name:"Takkirwa", img:"takkirwa",
+      vibe:"Claude Opus 5.6",
       desc:"Browser fighting game — the big screen is the arena and phones on the same Wi-Fi join by QR as controllers, with original 2D/3D characters, combos and SPECIAL LEVEL.",
       long:"Local browser fighting game for a laptop or TV: Bara (fire) vs Bayu (wind) in best-of-three rounds with combo, block, jump, SPECIAL LEVEL, a 1-player-vs-AI mode and 2D/3D arena views. Phones on the same Wi-Fi scan a QR code or type a room code to become touch controllers, with keyboard play as fallback. Models, textures, arena and sound are generated in code (Three.js and WebAudio) with no external media.",
       stack:["Node.js","Socket.IO","Three.js","WebAudio","JavaScript","QR"],
       gallery:["takkirwa-lobby","takkirwa-special","takkirwa-result","takkirwa-phone"] },
     { name:"Karaoke TV", img:"karaoke-tv",
+      vibe:"Claude Opus 5.6 (early pass on 5.5)",
       desc:"Flutter karaoke app for the TV — song covers, pitch lane, lyrics and score. Phones on the same Wi-Fi scan a QR code and join from the browser as microphone and remote.",
       long:"Flutter karaoke app for the TV: a 3D fan of song covers, a player with pitch lane, lyrics, verdict and per-phone scoring, plus bundled songs and YouTube videos added through a laptop helper. Phones (iPhone or Android) scan a QR code and join on the same Wi-Fi from the browser to sing as the microphone and control playback; Android phones can also use the app's PHONE MIC role. A native mixer keeps each phone's voice in sync, and every connected phone is scored.",
       stack:["Flutter","Dart","Kotlin","WebSocket","HTTPS","Android TV"],
@@ -1074,13 +1079,14 @@ function renderManual(){
         ? `<a class="p-link" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${svgLink}${esc(host)}</a>`
         : '';
       const desc = p.desc ? `<div class="p-desc">${esc(p.desc)}</div>` : '';
+      const vibe = p.vibe ? `<div class="p-vibe">Vibe coded · ${esc(p.vibe)}</div>` : '';
       // Screenshot if a slug is set; a missing file falls back to the placeholder (handler attached below).
       const shot = p.img
         ? `<img class="proj-shot" src="images/${esc(p.img)}.png" alt="${esc(p.name)} screenshot" loading="lazy">`
         : ph;
       const more = `<span class="p-more">${svgArrow}View details</span>`;
       return `<div class="proj-card" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.name)} details">${shot}`
-        + `<div class="proj-body"><div class="p-name">${esc(p.name)}</div>${desc}${link}${more}</div></div>`;
+        + `<div class="proj-body"><div class="p-name">${esc(p.name)}</div>${desc}${vibe}${link}${more}</div></div>`;
     }).join('');
     // Swap any screenshot that fails to load for the "coming soon" placeholder — avoids inline-quote issues.
     $('projects').querySelectorAll('img.proj-shot').forEach(img=>{
@@ -1136,6 +1142,12 @@ function openProjectModal(p){
 
   $('m-title').textContent = p.name;
   $('m-long').textContent  = p.long || p.desc || '';
+
+  const vibeEl = $('m-vibe');
+  if(p.vibe){
+    vibeEl.textContent = 'Vibe coded with ' + p.vibe;
+    vibeEl.style.display = '';
+  } else vibeEl.style.display = 'none';
 
   const linkEl = $('m-link');
   if(p.url){
